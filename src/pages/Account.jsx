@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, CalendarDays, Eye, EyeOff, Search } from 'lucide-react'
-import { Brand, useStudio, Workspace } from '../ui.jsx'
+import { Brand, useMobile, useStudio, Workspace } from '../ui.jsx'
 import { canChange, clock, dateLabel, money, normalizePhone, validContact } from '../lib/schedule.js'
 import { changeLog, passwordHash, readState, sessionClient, setClient, updateState } from '../lib/store.js'
 import { saveGuestAccess } from './Booking.jsx'
@@ -55,7 +55,8 @@ export default function Account({ create = false }) {
       setBusy(false)
     }
   }
-  if (client) {
+  const mobile = useMobile()
+  if (mobile && client) {
     const next = state.appointments.filter(item => item.clientId === client.id && canChange(item, 0))
       .sort((a,b) => a.day.localeCompare(b.day) || a.start-b.start)[0]
     function saveProfile(event) {
@@ -81,12 +82,15 @@ export default function Account({ create = false }) {
     </Workspace>
   }
   return <main className="account-layout">
-    <div className="account-visual"><Brand light /><figure><img src="/images/capa.webp" alt="Retrato ilustrativo do Studio Effe" /><figcaption>Imagem ilustrativa</figcaption></figure></div>
+    <div className="account-visual"><Brand light /><figure><img src={mobile ? '/images/capa.webp' : '/images/studio.webp'} alt="Studio Effe · imagem ilustrativa" /><figcaption>Imagem ilustrativa</figcaption></figure></div>
     <section className="account-content">
       <Link className="under-link" to="/"><ArrowLeft size={17} /> Voltar ao site</Link>
       <span className="eyebrow"><i /> ÁREA DO CLIENTE</span>
+      {client ? <><h1>Olá, <em>{client.name.split(' ')[0]}.</em></h1><p>Você entrou na sua conta de demonstração neste navegador.</p>
+        <div className="action-row"><Link className="button" to="/meus-agendamentos">Meus agendamentos <ArrowRight size={17} /></Link><button className="button button-outline" onClick={() => setClient(null)}>Sair</button></div>
+      </> : <>
         <h1>{create ? <>Crie sua <em>conta.</em></> : <>Entre na sua <em>conta.</em></>}</h1>
-        <p>{create ? 'Cadastre-se para reunir seus próximos agendamentos de demonstração.' : 'Veja sua próxima visita, altere um horário ou consulte seu histórico neste navegador.'}</p>
+        <p>{create ? 'Cadastre-se para reunir seus próximos agendamentos de demonstração.' : 'Consulte as reservas feitas com sua conta neste navegador.'}</p>
         <form className="stack-form" onSubmit={submit}>
           {create && <><label>Nome completo<input name="name" autoComplete="name" required minLength={3} maxLength={100} /></label><label>Telefone<input name="phone" type="tel" autoComplete="tel" required /></label></>}
           <label>E-mail<input name="email" type="email" autoComplete="email" required /></label>
@@ -101,6 +105,7 @@ export default function Account({ create = false }) {
         </div>
         {recovery && <p className="hint">A recuperação por e-mail precisa de um serviço de envio. Este protótipo guarda a conta somente no navegador em que ela foi criada.</p>}
         <Link className="text-link" to="/agendar">Agendar sem entrar <ArrowRight size={16} /></Link>
+      </>}
     </section>
   </main>
 }

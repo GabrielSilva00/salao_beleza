@@ -488,6 +488,8 @@ fieldset legend { font-size: .78rem; color: var(--wine); font-weight: 700; }
 .hero h1{margin-bottom:.8em}
 @media(max-width:829px){.hero h1{margin-bottom:28px}}
 
+@media (max-width:829px){
+
 .work-top{justify-content:flex-start;gap:16px}
 .work-top-actions{margin-left:auto}
 .work-shell .work-side{background:#29131c;padding:18px 10px;display:flex;flex-direction:column;justify-content:space-between;overflow:auto}
@@ -496,13 +498,6 @@ fieldset legend { font-size: .78rem; color: var(--wine); font-weight: 700; }
 .work-side nav a.active,.work-side nav a:hover,.work-side-foot a:hover{background:#673446;color:white}
 .work-side nav a.active{border-color:#ffc1b0}
 .nav-shade{display:none}
-@media(min-width:830px){
-.work-shell{grid-template-columns:232px minmax(0,1fr)}
-.work-shell.compact{grid-template-columns:68px minmax(0,1fr)}
-.compact .work-side nav span,.compact .work-side-foot{display:none}
-.compact .work-side nav a{justify-content:center}
-.work-side{position:sticky;top:0;max-height:100vh}
-}
 @media(max-width:829px){
 .compact .work-side{display:none}
 .expanded .work-side{position:fixed;inset:68px auto 0 0;width:min(82%,290px);z-index:11}
@@ -528,3 +523,5 @@ fieldset legend { font-size: .78rem; color: var(--wine); font-weight: 700; }
 .account-content .stack-form{gap:18px}
 .account-content h1{font-size:clamp(52px,6vw,82px)}
 @media(max-width:829px){.account-layout{grid-template-rows:25vh auto}.account-content{padding-top:18px}}
+
+}

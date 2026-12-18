@@ -28,7 +28,7 @@ export default async function handler(request, response) {
   }
   const secure = process.env.VERCEL || request.headers['x-forwarded-proto'] === 'https'
   const flags = `Path=/; HttpOnly; SameSite=Strict${secure ? '; Secure' : ''}`
-  if (request.method === 'GET') return json(response, 200, { role: demoEnabled ? 'admin' : session(request), demo: demoEnabled })
+  if (request.method === 'GET') return json(response, 200, { role: session(request), demo: demoEnabled })
   if (request.method === 'DELETE') {
     response.setHeader('Set-Cookie', `${cookieName}=; Max-Age=0; ${flags}`)
     return json(response, 200, { role: null })

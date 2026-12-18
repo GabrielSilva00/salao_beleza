@@ -4,7 +4,7 @@ import {
   ArrowRight, BarChart3, CalendarDays, ChevronLeft, ChevronRight, ClipboardList, Clock3,
   LayoutList, LogOut, Plus, Scissors, Settings2, ShieldCheck, UserRound, UsersRound,
 } from 'lucide-react'
-import { Brand, useStudio, Workspace } from '../ui.jsx'
+import { Brand, useMobile, useStudio, Workspace } from '../ui.jsx'
 import {
   addDays, clock, dateKey, dateLabel, dayNames, minutesOf, money, selection, slotsFor, validContact, weekDay,
 } from '../lib/schedule.js'
@@ -485,7 +485,7 @@ function TeamAccounts({state}) {
     })
   }
   return <section className="paper editor"><h2>Usuários da equipe</h2>
-    <p>Cadastro local de demonstração. Enquanto o acesso estiver aberto, todos entram como gestão.</p>
+    <p>Cadastro local de demonstração. No celular, a demonstração permite acesso direto à gestão.</p>
     <form className="stack-form" onSubmit={create}><div className="editor-fields">
       <label>Nome<input name="name" required/></label><label>E-mail<input type="email" name="email" required/></label>
       <PasswordField minLength={8} autoComplete="new-password"/>
@@ -527,6 +527,7 @@ function Settings({ state, demo }) {
 }
 
 export default function Admin() {
+  const mobile = useMobile()
   const { module } = useParams()
   const state = useStudio()
   const [session, setSession] = useState(null)
@@ -534,7 +535,8 @@ export default function Admin() {
   useEffect(() => { teamRequest().then(data=>setSession({...data,member:sessionStorage.getItem('effe-member')})).catch((failure) => setError(failure.message)) }, [])
   if (!session) return <main className="team-login"><Brand /><p role="status">{error || 'Consultando acesso da equipe…'}</p><Link className="under-link" to="/">Voltar ao site</Link></main>
   const member = session.demo && state.users.find(user=>user.active && user.id===session.member)
-  const role = session.role || member?.role
+  const direct = mobile && session.demo && !session.role && !member
+  const role = direct ? 'admin' : session.role || member?.role
   if (!role) return <TeamLogin demo={session.demo} onLogin={setSession} />
   const admin = role === 'admin'
   const catalog = admin || !!state.settings.staffCatalog
@@ -552,7 +554,7 @@ export default function Admin() {
     profissionais: <EntityManager key="profissionais" state={state} type="professionals" readOnly={!catalog} />,
     horarios: <Hours state={state} />, relatorios: <Reports state={state} />, configuracoes: <Settings state={state} demo={session.demo} />,
   }
-  return <Workspace kind="admin" sideItems={visible} footer={session.demo ? <Link to="/conta"><UserRound size={17}/> Área do cliente</Link> : <button className="text-link" onClick={logout}><LogOut size={17} /> Sair da equipe</button>} topActions={<span className="role-badge"><ShieldCheck size={16} />{admin ? 'Gestão' : 'Recepção'}</span>}>
+  return <Workspace kind="admin" sideItems={visible} footer={direct ? <Link to="/conta"><UserRound size={17}/> Área do cliente</Link> : <button className="text-link" onClick={logout}><LogOut size={17} /> Sair da equipe</button>} topActions={<span className="role-badge"><ShieldCheck size={16} />{admin ? 'Gestão' : 'Recepção'}</span>}>
     <div className="page-heading"><span className="eyebrow"><i /> GESTÃO STUDIO EFFE</span><h1>{title}</h1><p>Operação de demonstração. As mudanças ficam neste navegador.</p></div>
     {error && <p className="message error" role="alert">{error}</p>}
     {module ? screens[module] : <Overview state={state} />}
