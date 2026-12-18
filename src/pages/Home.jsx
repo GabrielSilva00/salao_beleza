@@ -103,7 +103,7 @@ export default function Home() {
             <button className="button" onClick={install}><ArrowDownToLine size={18} /> Instalar aplicativo <ArrowRight size={18} /></button>
           </div>
           <div className="phone-preview" aria-hidden="true">
-            <div className="phone-notch" /><div className="phone-header"><span>E</span> Studio Effe</div>
+            <div className="phone-notch" /><div className="phone-header">Studio Effe</div>
             <div className="phone-body"><small>AGENDAMENTO</small><strong>Escolha seu horário</strong><div className="phone-calendar">{['Seg','Ter','Qua','Qui','Sex'].map((day, index) => <span key={day}>{day}<b className={index === 2 ? 'picked' : ''}>{12 + index}</b></span>)}</div>
               <div className="phone-times"><span>10:00</span><span className="picked">10:30</span><span>11:00</span></div><div className="phone-confirm"><Check size={14} /> Revisar agendamento</div>
               <div className="phone-foot"><Smartphone size={13} /> Prévia do aplicativo</div>

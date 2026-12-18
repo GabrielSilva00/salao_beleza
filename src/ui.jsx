@@ -28,7 +28,6 @@ export function useStudio() {
 
 export function Brand({ light = false }) {
   return <Link className={`brand ${light ? 'brand-light' : ''}`} to="/" aria-label="Studio Effe, início">
-    <span className="brand-mark" aria-hidden="true">E</span>
     <span className="brand-type"><span>STUDIO</span><strong>Effe</strong><small>BAURU</small></span>
   </Link>
 }

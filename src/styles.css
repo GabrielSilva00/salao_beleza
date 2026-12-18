@@ -51,13 +51,11 @@ section[id] { scroll-margin-top: 22px; }
 .text-link:hover, .under-link:hover, .compact-link:hover { color: #923a58; }
 .compact-link { font-size: .76rem; text-decoration: underline; text-underline-offset: 3px; min-height: 34px; }
 .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--wine); width: max-content; flex: 0 0 auto; line-height: 1; }
-.brand-mark { display: grid; place-items: center; width: 39px; height: 39px; border: 1px solid #ae7f80; border-radius: 50%; font: italic 500 31px/.8 var(--display); padding-right: 2px; }
 .brand-type { display: grid; grid-template-columns: auto auto; grid-template-rows: 10px 23px; align-items: end; column-gap: 6px; }
 .brand-type > span { grid-column: 1 / -1; font-size: 7px; font-weight: 700; letter-spacing: .29em; }
 .brand-type strong { grid-row: 2; font: italic 500 36px/.73 var(--display); }
 .brand-type small { grid-row: 2; font-size: 6px; line-height: .95; font-weight: 700; letter-spacing: .19em; align-self: end; }
 .brand-light { color: var(--ivory); }
-.brand-light .brand-mark { border-color: #b48289; }
 
 /* Institutional site */
 .site-header { background: var(--cream); }
@@ -135,7 +133,6 @@ figure figcaption { font-size: .63rem; letter-spacing: .025em; color: var(--mute
 .phone-preview { width: min(100%, 258px); min-height: 310px; margin: 0 auto -24px; background: var(--paper); border: 7px solid var(--wine-dark); border-radius: 29px; position: relative; box-shadow: 9px 13px 0 #c09a9c65; }
 .phone-notch { width: 75px; height: 11px; border-radius: 10px; background: var(--wine-dark); margin: 7px auto 11px; }
 .phone-header { padding: 9px 14px; color: var(--wine); border-bottom: 1px solid var(--line); font-weight: 700; font-size: .84rem; }
-.phone-header span { display: inline-grid; place-items: center; margin-right: 6px; border: 1px solid #c1939e; border-radius: 50%; width: 24px; height: 24px; font: italic 23px/1 var(--display); }
 .phone-body { padding: 13px; display: grid; gap: 9px; }
 .phone-body > small { font-size: .54rem; font-weight: 700; letter-spacing: .12em; color: var(--wine); }
 .phone-body > strong { font: 600 1.6rem/.95 var(--display); }
@@ -395,7 +392,6 @@ fieldset legend { font-size: .78rem; color: var(--wine); font-weight: 700; }
   .hero h1 { font-size: 3.65rem; }
   .work-top { padding: 7px; }
   .work-top .brand { gap: 4px; }
-  .work-top .brand-mark { width: 30px; height: 30px; font-size: 23px; }
   .work-top .brand-type strong { font-size: 27px; }
   .demo-chip { padding-inline: 5px; font-size: .61rem; }
   .timezone { padding-left: 3px; }
@@ -540,4 +536,19 @@ fieldset legend { font-size: .78rem; color: var(--wine); font-weight: 700; }
 .account-content h1, .page-heading h1, .journey h1, .success-panel h1, .team-login h1 {
   line-height: 1.1;
   overflow-wrap: anywhere;
+}
+
+/* Uma tinta por superfície na página institucional. */
+.site-header, .site-header + main, .site-footer {
+  --lettering: var(--wine);
+  color: var(--lettering);
+}
+.site-footer, .site-header + main :is(.hero, .studio-section, .service-photo figcaption, .phone-confirm, .picked),
+.site-header .header-book, .site-header + main .app-feature .button {
+  --lettering: var(--ivory);
+}
+.site-header + main .button-ivory { --lettering: var(--wine); }
+:is(.site-header, .site-header + main, .site-footer),
+:is(.site-header, .site-header + main, .site-footer) :is(a, button, span, strong, small, h1, h2, h3, em, p, address, figcaption, .phone-header, .phone-confirm, .phone-foot, b) {
+  color: var(--lettering);
 }
