@@ -1,5 +1,5 @@
 :root {
-  font-family: "DM Sans", system-ui, sans-serif;
+  font-family: "Manrope", system-ui, sans-serif;
   color: #2c2023;
   background: #faf7f2;
   font-synthesis: none;
@@ -13,7 +13,7 @@
   --rose: #d8a29b;
   --muted: #6d5c5e;
   --line: #e4d7d0;
-  --display: "Cormorant Garamond", Georgia, serif;
+  --display: "Bodoni Moda", Georgia, serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; }
@@ -475,7 +475,7 @@ fieldset legend { font-size: .78rem; color: var(--wine); font-weight: 700; }
 .work-shell:has(.role-badge) .work-side :is(a,button){color:#f9ede3}
 .work-shell:has(.role-badge) .work-side :is(a:hover,a.active,button:hover){background:#673446}
 .work-shell:has(.role-badge) .work-main{background:#f5f4ef}
-.work-shell:has(.role-badge) .page-heading h1{font:600 2rem/1.2 'DM Sans',sans-serif}
+.work-shell:has(.role-badge) .page-heading h1{font:600 2rem/1.2 'Manrope',sans-serif}
 .roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:16px;margin:18px 0}
 .roster article{border-top:3px solid var(--wine);padding-top:12px}
 .roster img{width:44px;height:44px;border-radius:50%;object-fit:cover}
@@ -524,4 +524,20 @@ fieldset legend { font-size: .78rem; color: var(--wine); font-weight: 700; }
 .account-content h1{font-size:clamp(52px,6vw,82px)}
 @media(max-width:829px){.account-layout{grid-template-rows:25vh auto}.account-content{padding-top:18px}}
 
+}
+
+@media (min-width: 830px) {
+  .work-shell:has(.role-badge) .work-top { justify-content: flex-start; gap: 16px; }
+  .work-top-actions { margin-left: auto; }
+  .work-shell.compact { grid-template-columns: minmax(0, 1fr); }
+  .compact .work-side { display: none; }
+}
+.section-head h2, .studio-grid h2, .gallery-grid h2, .app-feature h2, .contact-grid h2 {
+  font-size: clamp(2.45rem, 5vw, 4.8rem);
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+.account-content h1, .page-heading h1, .journey h1, .success-panel h1, .team-login h1 {
+  line-height: 1.1;
+  overflow-wrap: anywhere;
 }

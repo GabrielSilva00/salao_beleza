@@ -131,7 +131,15 @@ export function useMobile() {
 
 export function Workspace({ children, kind = 'booking', topActions, sideItems, footer }) {
   const mobile = useMobile()
-  const [expanded, setExpanded] = useState(false)
+  const [drawer, setDrawer] = useState(false)
+  const [desktopOpen, setDesktopOpen] = useState(() => sessionStorage.getItem('team-menu') !== 'closed')
+  const expanded = mobile ? drawer : kind !== 'admin' || desktopOpen
+  function setExpanded(open) {
+    if (mobile) return setDrawer(open)
+    if (kind !== 'admin') return
+    setDesktopOpen(open)
+    sessionStorage.setItem('team-menu', open ? 'open' : 'closed')
+  }
   function toggleMenu() { setExpanded(!expanded) }
   const isBooking = kind === 'booking'
   const defaultItems = [
@@ -140,7 +148,7 @@ export function Workspace({ children, kind = 'booking', topActions, sideItems, f
     ['Minha conta', '/conta', UserRound],
   ]
   return <div className={'work-shell '+(expanded?'expanded':'compact')} onKeyDown={event=>{if(event.key==='Escape') setExpanded(false)}}>
-    <header className="work-top">{mobile && <button className="icon-button" aria-label={expanded?'Recolher menu':'Expandir menu'} aria-expanded={expanded} aria-controls="sidebar" onClick={toggleMenu}>{expanded?<X/>:<Menu/>}</button>}<Brand /><div className="work-top-actions"><span className="demo-chip">Modo demonstração</span>{topActions}</div></header>
+    <header className="work-top">{(mobile || !isBooking) && <button className="icon-button" aria-label={expanded?'Recolher menu':'Expandir menu'} aria-expanded={expanded} aria-controls="sidebar" onClick={toggleMenu}>{expanded?<X/>:<Menu/>}</button>}<Brand /><div className="work-top-actions"><span className="demo-chip">Modo demonstração</span>{topActions}</div></header>
     {mobile && expanded && <button className="nav-shade" aria-label="Fechar navegação" onClick={toggleMenu}/>}
     <aside className="work-side" id="sidebar" onClick={event=>{if(window.innerWidth<830 && event.target.closest('a')) setExpanded(false)}}>
       <nav aria-label={isBooking ? 'Área de agendamento' : 'Módulos da gestão'}>
