@@ -1,0 +1,12 @@
+{
+  "framework": "vite",
+  "headers": [
+    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+      { "key": "X-Frame-Options", "value": "DENY" }
+    ] }
+  ],
+  "rewrites": [{ "source": "/((?!api/|assets/|images/|icons/|sw\\.js|offline\\.html|manifest\\.webmanifest).*)", "destination": "/index.html" }]
+}

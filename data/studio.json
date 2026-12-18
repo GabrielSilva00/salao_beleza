@@ -1,0 +1,31 @@
+{
+  "business": {
+    "name": "Studio Effe", "city": "Bauru", "address": "Av. Rodrigues Alves, 8-37, Centro, Bauru – SP", "postal": "17015-002",
+    "phone": "(14) 99115-5639", "whatsapp": "https://wa.me/5514991155639",
+    "instagram": "https://www.instagram.com/studioeffebauru/"
+  },
+  "settings": {
+    "zone": "America/Sao_Paulo", "openDays": [1,2,3,4,5,6], "opens": "08:00", "closes": "18:30",
+    "breakStart": "12:00", "breakEnd": "13:00", "lead": 60, "horizon": 45,
+    "cancelLead": 120, "rescheduleLead": 120, "anyProfessional": true,
+    "policy": "Alterações ficam disponíveis até 2 horas antes do atendimento.",
+    "payments": "Pix, débito e crédito (exemplo)."
+  },
+  "services": [
+    { "id": "corte", "name": "Corte & finalização", "category": "Cabelos", "description": "Corte com lavagem e finalização para valorizar o movimento natural dos fios.", "minutes": 60, "price": 95, "active": true, "icon": "scissors" },
+    { "id": "escova", "name": "Escova modelada", "category": "Cabelos", "description": "Lavagem e escova com acabamento liso ou ondulado, à sua escolha.", "minutes": 45, "price": 65, "active": true, "icon": "wind" },
+    { "id": "mechas", "name": "Mechas & iluminação", "category": "Cor", "description": "Iluminação com mechas personalizadas, tonalização e finalização.", "minutes": 150, "price": 320, "active": true, "icon": "sparkles" },
+    { "id": "tratamento", "name": "Tratamento dos fios", "category": "Cabelos", "description": "Hidratação e cuidado selecionados de acordo com a necessidade dos fios.", "minutes": 60, "price": 110, "active": true, "icon": "droplets" },
+    { "id": "manicure", "name": "Manicure & esmaltação", "category": "Unhas", "description": "Cuidado das unhas, lixamento e esmaltação clássica.", "minutes": 45, "price": 42, "active": true, "icon": "hand" }
+  ],
+  "professionals": [
+    { "id": "lara", "name": "Lara Monteiro", "specialty": "Cortes e coloração", "bio": "Cortes sob medida e técnicas de iluminação.", "image": "/images/lara.webp", "active": true, "services": ["corte","escova","mechas","tratamento"], "days": [1,2,3,4,5,6], "start": "08:00", "end": "18:30", "breakStart": "", "breakEnd": "" },
+    { "id": "nina", "name": "Nina Nascimento", "specialty": "Texturas e tratamentos", "bio": "Finalizações que valorizam texturas e movimentos naturais.", "image": "/images/nina.webp", "active": true, "services": ["corte","escova","tratamento"], "days": [2,3,4,5,6], "start": "09:00", "end": "18:00", "breakStart": "", "breakEnd": "" },
+    { "id": "julia", "name": "Júlia Azevedo", "specialty": "Manicure e esmaltação", "bio": "Cuidado das unhas e acabamentos de precisão.", "image": "/images/julia.webp", "active": true, "services": ["manicure"], "days": [1,2,3,4,5,6], "start": "08:00", "end": "17:30", "breakStart": "", "breakEnd": "" }
+  ],
+  "clients": [],
+  "appointments": [],
+  "blocks": [],
+  "users": [],
+  "history": []
+}

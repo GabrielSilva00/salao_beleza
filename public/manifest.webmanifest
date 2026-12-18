@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "Studio Effe — Agendamento",
+  "short_name": "Studio Effe",
+  "lang": "pt-BR",
+  "start_url": "/agendar",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#35101d",
+  "background_color": "#faf6f1",
+  "icons": [
+    { "src": "/icons/effe-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/effe-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
