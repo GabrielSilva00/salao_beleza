@@ -485,7 +485,7 @@ function TeamAccounts({state}) {
     })
   }
   return <section className="paper editor"><h2>Usuários da equipe</h2>
-    <p>Perfis de demonstração disponíveis neste navegador.</p>
+    <p>Cadastro local de demonstração. Enquanto o acesso estiver aberto, todos entram como gestão.</p>
     <form className="stack-form" onSubmit={create}><div className="editor-fields">
       <label>Nome<input name="name" required/></label><label>E-mail<input type="email" name="email" required/></label>
       <PasswordField minLength={8} autoComplete="new-password"/>
@@ -552,7 +552,7 @@ export default function Admin() {
     profissionais: <EntityManager key="profissionais" state={state} type="professionals" readOnly={!catalog} />,
     horarios: <Hours state={state} />, relatorios: <Reports state={state} />, configuracoes: <Settings state={state} demo={session.demo} />,
   }
-  return <Workspace kind="admin" sideItems={visible} footer={<button className="text-link" onClick={logout}><LogOut size={17} /> Sair da equipe</button>} topActions={<span className="role-badge"><ShieldCheck size={16} />{admin ? 'Gestão' : 'Recepção'}</span>}>
+  return <Workspace kind="admin" sideItems={visible} footer={session.demo ? <Link to="/conta"><UserRound size={17}/> Área do cliente</Link> : <button className="text-link" onClick={logout}><LogOut size={17} /> Sair da equipe</button>} topActions={<span className="role-badge"><ShieldCheck size={16} />{admin ? 'Gestão' : 'Recepção'}</span>}>
     <div className="page-heading"><span className="eyebrow"><i /> GESTÃO STUDIO EFFE</span><h1>{title}</h1><p>Operação de demonstração. As mudanças ficam neste navegador.</p></div>
     {error && <p className="message error" role="alert">{error}</p>}
     {module ? screens[module] : <Overview state={state} />}

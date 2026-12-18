@@ -31,11 +31,6 @@ Importe o repositório indicando a raiz do projeto e o preset **Vite**. O arquiv
 
 ## Acesso da equipe
 
-| Perfil | E-mail | Senha de demonstração |
-| --- | --- | --- |
-| Gestão | `gestao@studioeffe.demo` | `EffeDemo2026!` |
-| Recepção | `recepcao@studioeffe.demo` | `RecepcaoDemo2026!` |
-
-Os acessos acima são públicos para demonstração. O backend verifica credenciais da equipe e emite um cookie de sessão separado das contas locais de clientes. A gestão pode editar regras, bloqueios, catálogo e permissões demonstrativas. A recepção trabalha na agenda e nos perfis de clientes e visualiza o catálogo. A gestão pode liberar a edição de catálogo para a recepção neste navegador.
+O painel de demonstração abre diretamente como gestão. Os perfis locais ficam disponíveis para cadastro e edição. As restrições de recepção exigem ativar o login da equipe.
 
 Para usar credenciais privadas da equipe na Vercel, configure `EFFE_TEAM_SECRET` com pelo menos 32 caracteres aleatórios e `EFFE_TEAM_PASSWORD`. É possível configurar `EFFE_TEAM_EMAIL`, `EFFE_STAFF_EMAIL` e `EFFE_STAFF_PASSWORD` para os dois perfis. A operação com dados de clientes reais exige autenticação e armazenamento central próprios.

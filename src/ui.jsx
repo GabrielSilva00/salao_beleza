@@ -118,17 +118,29 @@ export function SiteHeader() {
 }
 
 export function Workspace({ children, kind = 'booking', topActions, sideItems, footer }) {
+  const [expanded, setExpanded] = useState(() => window.innerWidth >= 830 && sessionStorage.getItem('effe-nav') !== 'closed')
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 830px)")
+    const sync = () => setExpanded(desktop.matches && sessionStorage.getItem("effe-nav") !== "closed")
+    desktop.addEventListener("change", sync)
+    return () => desktop.removeEventListener("change", sync)
+  }, [])
+  function toggleMenu() {
+    if (window.innerWidth >= 830) sessionStorage.setItem('effe-nav', expanded ? 'closed' : 'open')
+    setExpanded(!expanded)
+  }
   const isBooking = kind === 'booking'
   const defaultItems = [
     ['Agendar horário', '/agendar', CalendarDays],
     ['Meus agendamentos', '/meus-agendamentos', Clock3],
     ['Minha conta', '/conta', UserRound],
   ]
-  return <div className="work-shell">
-    <header className="work-top"><Brand /><div className="work-top-actions"><span className="demo-chip">Modo demonstração</span>{topActions}</div></header>
-    <aside className="work-side">
+  return <div className={'work-shell '+(expanded?'expanded':'compact')} onKeyDown={event=>{if(event.key==='Escape') setExpanded(false)}}>
+    <header className="work-top"><button className="icon-button" aria-label={expanded?'Recolher menu':'Expandir menu'} aria-expanded={expanded} aria-controls="sidebar" onClick={toggleMenu}>{expanded?<X/>:<Menu/>}</button><Brand /><div className="work-top-actions"><span className="demo-chip">Modo demonstração</span>{topActions}</div></header>
+    {expanded && <button className="nav-shade" aria-label="Fechar navegação" onClick={toggleMenu}/>}
+    <aside className="work-side" id="sidebar" onClick={event=>{if(window.innerWidth<830 && event.target.closest('a')) setExpanded(false)}}>
       <nav aria-label={isBooking ? 'Área de agendamento' : 'Módulos da gestão'}>
-        {(sideItems || defaultItems).map(([label, route, Icon]) => <NavLink key={route} to={route} end={route === '/admin'}><Icon size={18} strokeWidth={1.65} />{label}</NavLink>)}
+        {(sideItems || defaultItems).map(([label, route, Icon]) => <NavLink title={label} aria-label={label} key={route} to={route} end={route === '/admin'}><Icon size={18} strokeWidth={1.65} /><span>{label}</span></NavLink>)}
       </nav>
       <div className="work-side-foot">
         {footer || <Link to="/#contato"><CircleHelp size={17} /> Contato do salão</Link>}

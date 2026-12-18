@@ -16,7 +16,7 @@ export function PasswordField({ label = 'Senha', name = 'password', autoComplete
 }
 
 export default function Account({ create = false }) {
-  useStudio()
+  const state = useStudio()
   const client = sessionClient()
   const navigate = useNavigate()
   const [message, setMessage] = useState('')
@@ -55,16 +55,38 @@ export default function Account({ create = false }) {
       setBusy(false)
     }
   }
+  if (client) {
+    const next = state.appointments.filter(item => item.clientId === client.id && canChange(item, 0))
+      .sort((a,b) => a.day.localeCompare(b.day) || a.start-b.start)[0]
+    function saveProfile(event) {
+      event.preventDefault()
+      const data = Object.fromEntries(new FormData(event.currentTarget))
+      if (!validContact(data)) return setMessage('Confira o nome e o telefone.')
+      updateState(latest => Object.assign(latest.clients.find(item => item.id === client.id), data))
+      setMessage('Perfil atualizado.')
+    }
+    return <Workspace topActions={<button className="text-link" onClick={()=>{setMessage('');setClient(null)}}>Sair</button>}>
+      <section className="profile">
+        <div className="welcome"><span>MINHA CONTA</span><h1>Olá, {client.name.split(' ')[0]}.</h1>
+          <p>{next ? next.serviceNames.join(', ') + ' · ' + dateLabel(next.day) + ' às ' + clock(next.start) : 'Você ainda não tem horários marcados.'}</p>
+          <Link className="button button-ivory" to={next?'/meus-agendamentos':'/agendar'}>{next?'Ver reserva':'Escolher horário'} <ArrowRight size={18}/></Link>
+        </div>
+        <form className="stack-form" onSubmit={saveProfile}><h2>Dados pessoais</h2>
+          <label>Nome completo<input name="name" required defaultValue={client.name}/></label>
+          <label>Telefone<input type="tel" name="phone" required defaultValue={client.phone}/></label>
+          <label>E-mail de acesso<input readOnly value={client.email}/></label>
+          <button className="button">Salvar alterações</button><p role="status">{message}</p>
+        </form>
+      </section>
+    </Workspace>
+  }
   return <main className="account-layout">
-    <div className="account-visual"><Brand light /><figure><img src="/images/studio.webp" alt="Ambiente ilustrativo de um salão" /><figcaption>Imagem ilustrativa</figcaption></figure></div>
+    <div className="account-visual"><Brand light /><figure><img src="/images/capa.webp" alt="Retrato ilustrativo do Studio Effe" /><figcaption>Imagem ilustrativa</figcaption></figure></div>
     <section className="account-content">
       <Link className="under-link" to="/"><ArrowLeft size={17} /> Voltar ao site</Link>
       <span className="eyebrow"><i /> ÁREA DO CLIENTE</span>
-      {client ? <><h1>Olá, <em>{client.name.split(' ')[0]}.</em></h1><p>Você entrou na sua conta de demonstração neste navegador.</p>
-        <div className="action-row"><Link className="button" to="/meus-agendamentos">Meus agendamentos <ArrowRight size={17} /></Link><button className="button button-outline" onClick={() => setClient(null)}>Sair</button></div>
-      </> : <>
         <h1>{create ? <>Crie sua <em>conta.</em></> : <>Entre na sua <em>conta.</em></>}</h1>
-        <p>{create ? 'Cadastre-se para reunir seus próximos agendamentos de demonstração.' : 'Consulte as reservas feitas com sua conta neste navegador.'}</p>
+        <p>{create ? 'Cadastre-se para reunir seus próximos agendamentos de demonstração.' : 'Veja sua próxima visita, altere um horário ou consulte seu histórico neste navegador.'}</p>
         <form className="stack-form" onSubmit={submit}>
           {create && <><label>Nome completo<input name="name" autoComplete="name" required minLength={3} maxLength={100} /></label><label>Telefone<input name="phone" type="tel" autoComplete="tel" required /></label></>}
           <label>E-mail<input name="email" type="email" autoComplete="email" required /></label>
@@ -79,7 +101,6 @@ export default function Account({ create = false }) {
         </div>
         {recovery && <p className="hint">A recuperação por e-mail precisa de um serviço de envio. Este protótipo guarda a conta somente no navegador em que ela foi criada.</p>}
         <Link className="text-link" to="/agendar">Agendar sem entrar <ArrowRight size={16} /></Link>
-      </>}
     </section>
   </main>
 }
